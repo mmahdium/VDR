@@ -46,12 +46,12 @@ app.MapPut("/setip/{path}/{port}/{apiKey}", async (IYamlParser yamlParser ,HttpC
     return Results.Created();
 });
 
-app.MapGet("/goto/{path}", async (string path) =>
+app.MapGet("/goto/{path}", (string path) =>
 {
     var ruleExists = routes.Any(r => r.path == path);
     if (!ruleExists) Results.NoContent();
     var redirectRoute = routes.FirstOrDefault(r => r.path == path);
-    return Results.Redirect($"http://{redirectRoute.ipAddress}:{redirectRoute.port}");
+    return Task.FromResult(Results.Redirect($"http://{redirectRoute.ipAddress}:{redirectRoute.port}"));
     
 });
 
