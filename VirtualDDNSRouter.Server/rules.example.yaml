@@ -1,0 +1,8 @@
+Rules:
+  - Name: "B"
+    ApiKey: "abc123XYZ"
+    Route: "B"
+
+  - Name: "A"
+    ApiKey: "def456ABC"
+    Route: "A"
