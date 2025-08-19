@@ -1,8 +1,8 @@
-Rules:
-  - Name: "B"
-    ApiKey: "abc123XYZ"
-    Route: "B"
+- name: Odoo Server
+  api_key: abc123XYZ
+  path: odoo
 
-  - Name: "A"
-    ApiKey: "def456ABC"
-    Route: "A"
+- name: Backup server
+  api_key: def456ABC
+  path: bk
+
