@@ -1,0 +1,7 @@
+﻿services:
+  virtualddnsrouter.server:
+    image: virtualddnsrouter.server
+    build:
+      context: .
+      dockerfile: VirtualDDNSRouter.Server/Dockerfile
+
