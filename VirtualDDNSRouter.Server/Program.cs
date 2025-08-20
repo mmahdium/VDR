@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.HttpOverrides;
 using VirtualDDNSRouter.Server.Interfaces;
 using VirtualDDNSRouter.Server.Services;
 using Route = VirtualDDNSRouter.Server.Models.Route;
@@ -11,6 +12,12 @@ builder.Services.AddSingleton<IYamlParser, YamlParser>();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+app.UseForwardedHeaders(new ForwardedHeadersOptions
+{
+    ForwardedHeaders = ForwardedHeaders.XForwardedFor |
+                       ForwardedHeaders.XForwardedProto
+});  
 
 if (app.Environment.IsDevelopment())
 {
