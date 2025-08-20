@@ -5,9 +5,9 @@ namespace VirtualDDNSRouter.Server.Models;
 
 public record Rule
 {
-    public string name { get; init; } = string.Empty;
-    public string apiKey { get; init; } = string.Empty;
-    public string path { get; init; } = string.Empty;
+    public string name { get; set; } = string.Empty;
+    public string apiKey { get; set; } = string.Empty;
+    public string path { get; set; } = string.Empty;
 
     public Rule() { } // Needed for AOT static deserializer
 }

@@ -1,17 +1,9 @@
-using System.Text.Json.Serialization;
-using Microsoft.AspNetCore.Http.HttpResults;
 using VirtualDDNSRouter.Server.Interfaces;
-using VirtualDDNSRouter.Server.Models;
 using VirtualDDNSRouter.Server.Services;
 using Route = VirtualDDNSRouter.Server.Models.Route;
 
 
 var builder = WebApplication.CreateSlimBuilder(args);
-
-builder.Services.ConfigureHttpJsonOptions(options =>
-{
-    options.SerializerOptions.TypeInfoResolverChain.Insert(0, AppJsonSerializerContext.Default);
-});
 
 builder.Services.AddSingleton<IYamlParser, YamlParser>();
 
@@ -51,16 +43,8 @@ app.MapGet("/goto/{path}", (string path) =>
     var ruleExists = routes.Any(r => r.path == path);
     if (!ruleExists) Results.NoContent();
     var redirectRoute = routes.FirstOrDefault(r => r.path == path);
+    if (redirectRoute is null) return Task.FromResult(Results.NotFound());
     return Task.FromResult(Results.Redirect($"http://{redirectRoute.ipAddress}:{redirectRoute.port}"));
-    
 });
 
 app.Run();
-
-
-
-//[JsonSerializable(typeof(Rule))]
-[JsonSerializable(typeof(Route))]
-internal partial class AppJsonSerializerContext : JsonSerializerContext
-{
-}
