@@ -10,7 +10,7 @@ public record Rule
 
     public Rule()
     {
-    } // Needed for AOT static deserializer
+    } // Needed for AOT static deserializer - AI
 }
 
 public record Route
