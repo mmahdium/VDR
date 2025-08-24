@@ -10,17 +10,34 @@ Console.CancelKeyPress += (s, e) =>
     cts.Cancel();
 };
 
-var timer = new PeriodicTimer(TimeSpan.FromMinutes(settings.RefreshIntervalMinutes));
+var timer = new PeriodicTimer(TimeSpan.FromMinutes(settings.refreshIntervalMinutes));
 
 var client = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
-var request = new HttpRequestMessage(HttpMethod.Get,
-    new Uri($"{settings.Host}/setip/{settings.Path}/{settings.DestinationPort}/{settings.ApiKey}"));
-while (await timer.WaitForNextTickAsync())
+var builder = new UriBuilder
 {
-    if (cts.IsCancellationRequested) break;
-    var response = await client.SendAsync(request, cts.Token);
-    if (response.IsSuccessStatusCode)
-        Console.WriteLine("[INFO] IP address updated at " + DateTime.Now.ToString("HH:mm:ss"));
-    else
-        Console.WriteLine("[ERROR] IP address update failed at " + DateTime.Now.ToString("HH:mm:ss"));
+    Scheme = "http",
+    Host = settings.host,
+    Path = $"setip/{settings.path}/{settings.destinationPort}/{settings.apiKey}"
+};
+
+var request = new HttpRequestMessage(HttpMethod.Get, builder.Uri);
+
+Console.WriteLine("[INFO] App started. Scheduling IP address update every " + settings.refreshIntervalMinutes +
+                  " minutes.");
+
+try
+{
+    while (await timer.WaitForNextTickAsync(cts.Token))
+    {
+        if (cts.IsCancellationRequested) break;
+        var response = await client.SendAsync(request, cts.Token);
+        if (response.IsSuccessStatusCode)
+            Console.WriteLine("[INFO] IP address updated at " + DateTime.Now.ToString("HH:mm:ss"));
+        else
+            Console.WriteLine("[ERROR] IP address update failed at " + DateTime.Now.ToString("HH:mm:ss"));
+    }
+}
+catch (OperationCanceledException)
+{
+    Console.WriteLine("[INFO] Shutdown complete.");
 }

@@ -1,3 +1,4 @@
+using VirtualDDNSRouter.Client.Context;
 using YamlDotNet.Serialization;
 using YamlDotNet.Serialization.NamingConventions;
 using Settings = VirtualDDNSRouter.Client.Models.Settings;
@@ -16,7 +17,7 @@ public class Helpers
         var yamlContent = await File.ReadAllTextAsync(YamlFilePath).ConfigureAwait(false);
 
         // Build the deserializer with explicit naming convention
-        var deserializer = new StaticDeserializerBuilder(new YamlStaticContext())
+        var deserializer = new StaticDeserializerBuilder(new YamlStaticContextClient())
             .WithNamingConvention(UnderscoredNamingConvention.Instance)
             .IgnoreUnmatchedProperties()
             .Build();
@@ -24,16 +25,10 @@ public class Helpers
         // Deserialize into Settings
         var settings = deserializer.Deserialize<Settings>(yamlContent);
 
-        if (settings is null || string.IsNullOrWhiteSpace(settings.Host) || string.IsNullOrWhiteSpace(settings.Path) ||
-            string.IsNullOrWhiteSpace(settings.ApiKey))
+        if (settings is null || string.IsNullOrWhiteSpace(settings.host) || string.IsNullOrWhiteSpace(settings.path) ||
+            string.IsNullOrWhiteSpace(settings.apiKey))
             throw new Exception("Invalid settings file");
 
         return settings;
-    }
-
-    [YamlStaticContext]
-    [YamlSerializable(typeof(Settings))]
-    private partial class YamlStaticContext : StaticContext
-    {
     }
 }
