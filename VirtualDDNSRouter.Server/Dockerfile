@@ -1,5 +1,4 @@
-﻿FROM mcr.microsoft.com/dotnet/sdk:10.0.100-preview.7-alpine3.22-aot
- AS build
+﻿FROM mcr.microsoft.com/dotnet/sdk:10.0.100-preview.7-alpine3.22-aot AS build
 
 # Install NativeAOT build prerequisites
 RUN apk update \
