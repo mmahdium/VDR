@@ -8,10 +8,10 @@ on:
 jobs:
   build-server:
     runs-on: ubuntu-24.04
-    services:
-      docker:
-        image: docker:dind
-        options: --privileged --security-opt seccomp=unconfined
+    container:
+      image: docker:dind
+      privileged: true
+      
     steps:
       # 1. Check out the repo
       - uses: actions/checkout@v4
