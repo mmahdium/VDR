@@ -15,7 +15,7 @@ jobs:
     steps:
 
       - name: Install required tools
-        run: apk add --no-cache git nodejs npm
+        run: apk add --no-cache git nodejs npm curl
       # 1. Check out the repo
       - uses: actions/checkout@v4
 
